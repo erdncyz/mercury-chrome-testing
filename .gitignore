@@ -1,0 +1,6 @@
+.idea
+*.iml
+mercury-chrome
+mercury-chrome.exe
+coverage.*
+.DS_Store

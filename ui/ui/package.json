@@ -1,0 +1,63 @@
+{
+    "name": "ui",
+    "version": "0.1.0",
+    "private": true,
+    "dependencies": {
+        "@novnc/novnc": "^1.2.0",
+        "ansi-256-colors": "^1.1.0",
+        "event-source-polyfill": "^1.0.31",
+        "prop-types": "^15.8.1",
+        "react": "^19.2.4",
+        "react-dom": "^19.2.4",
+        "react-highlight": "^0.15.0",
+        "react-input-autosize": "^3.0.0",
+        "react-is": "^19.2.4",
+        "react-router": "^5.3.4",
+        "react-router-dom": "^5.3.4",
+        "react-scripts": "5.0.1",
+        "react-select": "^5.10.2",
+        "react-spinners": "^0.17.0",
+        "react-transition-group": "^4.4.5",
+        "rxjs": "^7.8.2",
+        "rxjs-compat": "^6.6.7",
+        "rxjs-hooks": "^0.7.0",
+        "styled-components": "^6.3.11",
+        "xterm": "^5.3.0",
+        "xterm-addon-fit": "^0.8.0"
+    },
+    "scripts": {
+        "start": "react-scripts start",
+        "build": "react-scripts build",
+        "test": "react-scripts test --transformIgnorePatterns 'node_modules/(?!(@novnc|highlight.js|xterm)/)' --coverage",
+        "eject": "react-scripts eject",
+        "format": "prettier --write '{,!(node_modules|.git|build|coverage|scripts)/**/}*.{js,json,jsx,md}'"
+    },
+    "eslintConfig": {
+        "extends": "react-app"
+    },
+    "browserslist": [
+        ">0.2%",
+        "not dead",
+        "not ie <= 11",
+        "not op_mini all"
+    ],
+    "devDependencies": {
+        "ajv": "^8.18.0",
+        "ajv-keywords": "^5.1.0",
+        "eslint-plugin-prettier": "^5.5.5",
+        "eventsourcemock": "^2.0.0",
+        "http-proxy-middleware": "^3.0.5",
+        "husky": "^9.1.7",
+        "mutationobserver-shim": "^0.3.7",
+        "prettier": "3.8.1",
+        "pretty-quick": "^4.2.2"
+    },
+    "husky": {
+        "hooks": {
+            "pre-commit": "pretty-quick --staged"
+        }
+    },
+    "babelMacros": {
+        "styledComponents": {}
+    }
+}

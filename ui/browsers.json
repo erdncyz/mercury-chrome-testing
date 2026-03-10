@@ -1,0 +1,41 @@
+{
+  "android": {
+    "default": "8.1",
+    "versions": {
+      "6.0": {
+        "image": "registry.erdincyilmaz.com/mercury-chrome/android:6.0",
+        "port": "4444"
+      },
+      "8.1": {
+        "image": "registry.erdincyilmaz.com/mercury-chrome/android:8.1",
+        "port": "4444"
+      }
+    }
+  },
+  "chrome": {
+    "default": "112.0",
+    "versions": {
+      "112.0": {
+        "image": "mercury-chrome/chrome:112.0",
+        "port": "4444",
+        "path": "/",
+        "tmpfs": {
+          "/tmp": "size=128m"
+        }
+      }
+    }
+  },
+    "firefox": {
+      "default": "63.0",
+      "versions": {
+        "63.0": {
+          "image": "mercury-chrome/firefox:63.0",
+          "port": "4444",
+          "path": "/wd/hub",
+          "tmpfs": {
+            "/tmp": "size=128m"
+          }
+        }
+      }
+    }
+}

@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  mercury-chrome:
+    image: erdincyilmaz/mercury-chrome
+    restart: unless-stopped
+    ports:
+      - "4444:4444"
+    volumes:
+      - ./config/browsers.remote.json:/etc/mercury-chrome/browsers.json:ro
+      - ./video:/opt/mercury-chrome/video
+      - /var/run/docker.sock:/var/run/docker.sock
+    command:
+      - "-listen"
+      - ":4444"
+      - "-conf"
+      - "/etc/mercury-chrome/browsers.json"
+      - "-limit"
+      - "20"
+      - "-session-attempt-timeout"
+      - "45s"
+      - "-service-startup-timeout"
+      - "60s"
+      - "-video-output-dir"
+      - "/opt/mercury-chrome/video"
+
+  mercury-chrome-ui:
+    image: erdincyilmaz/mercury-chrome-ui
+    restart: unless-stopped
+    depends_on:
+      - mercury-chrome
+    ports:
+      - "8080:8080"
+    command:
+      - "--mercury-chrome-uri"
+      - "http://mercury-chrome:4444"
